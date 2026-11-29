@@ -1,47 +1,95 @@
-String[] wrists = {
-  "analogue watch", "nothing", "smartwatch", "bracelet", "hair tie",
-  "digital watch", "nothing", "fitness band", "beads", "covered"
+String[] data = {
+  "10/10/2026,20:15,B,1,GLD,TWN",
+  "11/10/2026,15:27,F,1,UNK,TWN",
+  "11/10/2026,15:29,D,1,UNK,TWN",
+  "11/10/2026,15:29,B,3,GLD,TWN",
+  "11/10/2026,15:29,F,1,UNK,TWN",
+  "11/10/2026,15:30,D,1,UNK,TWN",
+  "11/10/2026,15:37,H,1,BLK,TWN",
+  "11/10/2026,15:39,D,1,GRY,TWN",
+  "11/10/2026,15:39,A,1,SIL,TWN",
+  "11/10/2026,15:40,F,1,GRY,TWN",
+  "12/10/2026,09:15,A,1,SIL,CAM",
+  "12/10/2026,09:28,B,1,BLK,CAM",
+  "13/10/2026,09:10,A,1,SIL,CAM",
+  "13/10/2026,09:20,D,1,BLK,CAM",
+  "13/10/2026,10:19,A,1,SIL,CAM",
+  "13/10/2026,14:11,A,1,BLK,CAM",
+  "13/10/2026,14:11,B,1,GLD,CAM",
+  "13/10/2026,14:12,B,3,COL,CAM",
+  "13/10/2026,14:12,D,1,BLK,CAM",
+  "13/10/2026,14:16,N,0,-,CAM",
+  "13/10/2026,14:19,C,0,-,CAM",
+  "17/10/2026,13:40,B,1,GLD,TWN",
+  "17/10/2026,13:44,C,0,-,TWN",
+  "17/10/2026,13:46,B,1,BLK,TWN",
+  "19/10/2026,10:11,B,1,COL,CAM",
+  "19/10/2026,10:13,N,0,-,CAM",
+  "19/10/2026,10:13,H,1,BRN,CAM",
+  "19/10/2026,17:27,D,1,BLK,TR",
+  "20/10/2026,21:05,A,1,BLK,TR",
+  "20/10/2026,21:08,B,1,COL,TR",
+  "22/10/2026,18:10,S,1,GLD,WRK",
+  "22/10/2026,18:10,B,1,COL,WRK",
+  "23/10/2026,13:58,D,1,GLD,WRK",
+  "23/10/2026,19:34,W,1,WHT,TR",
+  "23/10/2026,19:35,B,1,GLD,TR",
+  "24/10/2026,11:56,D,1,BLK,OTH",
+  "24/10/2026,13:25,BD,1,COL,OTH",
+  "25/10/2026,16:16,F,1,BLK,OTH",
+  "25/10/2026,16:17,N,0,-,OTH",
+  "25/10/2026,18:37,A,1,GLD,TR",
+  "26/10/2026,11:05,A,1,SIL,CAM",
+  "26/10/2026,11:06,BD,1,SIL,CAM",
+  "26/10/2026,12:06,N,0,-,CAM",
+  "26/10/2026,19:44,C,0,-,TR",
+  "27/10/2026,09:36,F,1,BLK,CAM",
+  "27/10/2026,09:37,H,3,OTH,CAM",
+  "27/10/2026,09:37,C,0,-,CAM",
+  "27/10/2026,16:21,F,1,BLK,TR",
+  "28/10/2026,14:06,C,0,-,WRK",
+  "29/10/2026,15:57,B,1,GLD,WRK",
+  "30/10/2026,13:17,B,1,GLD,WRK",
+  "31/10/2026,13:42,W,1,COL,OTH",
+  "01/11/2026,18:48,C,0,-,TWN",
+  "01/11/2026,18:48,A,1,SIL,TWN",
+  "02/11/2026,18:50,A,1,BLK,CAM",
+  "05/11/2026,21:16,A,1,SIL,TR",
+  "06/11/2026,22:54,F,1,BLK,OTH",
+  "06/11/2026,22:54,C,0,-,OTH",
+  "09/11/2026,12:08,S,1,BLK,TWN",
+  "10/11/2026,16:16,A,1,GLD,WRK",
+  "10/11/2026,16:17,B,3,GLD,WRK",
+  "11/11/2026,19:44,A,1,BLK,WRK",
+  "15/11/2026,14:32,F,1,BLK,TWN",
+  "16/11/2026,11:35,A,1,SIL,CAM",
+  "19/11/2026,14:11,A,1,SIL,WRK",
+  "19/11/2026,14:11,F,1,GRY,WRK",
+  "20/11/2026,18:31,C,0,-,OTH",
+  "22/11/2026,15:37,A,1,GLD,TWN",
+  "22/11/2026,15:37,N,0,-,TWN",
+  "22/11/2026,15:37,C,0,-,TWN",
+  "23/11/2026,11:43,A,1,SIL,CAM",
+  "24/11/2026,15:09,A,1,GLD,CAM",
+  "25/11/2026,18:06,B,1,SIL,OTH",
+  "25/11/2026,18:07,D,1,BLK,OTH",
+  "25/11/2026,18:07,C,0,-,OTH",
+  "26/11/2026,18:44,H,1,BLK,WRK",
+  "26/11/2026,18:45,C,0,-,WRK",
+  "26/11/2026,18:45,A,1,GLD,WRK",
+  "26/11/2026,18:45,B,1,SIL,WRK",
+  "28/11/2026,16:44,A,1,SIL,TR",
+  "28/11/2026,16:44,S,1,WHT,TR",
+  "28/11/2026,16:44,C,0,-,TR",
+  "29/11/2026,14:16,A,1,SIL,TWN",
+  "29/11/2026,14:16,BD,1,COL,TWN",
+  "29/11/2026,14:16,C,0,-,TWN"
 };
-void setup() {
-  size(600, 450);
-  background(240);
-  noStroke();
-  for (int i = 0; i < 100; i++) {
-    int x = 60 + (i % 10) * 50;
-    int y = 40 + (i / 10) * 35;
-    if (i < wrists.length) {
-      fill(getColour(wrists[i]));
-    } else {
-      fill(220);
-    }
-    ellipse(x, y, 20, 20);
-  }
-  textSize(12);
-  fill(0, 0, 255);
-  text("Watch", 40, 420);
-  fill(0, 180, 90);
-  text("Smart", 130, 420);
-  fill(255, 140, 0);
-  text("Jewellery", 220, 420);
-  fill(150, 60, 200);
-  text("Band", 330, 420);
-  fill(120);
-  text("Nothing", 410, 420);
-  fill(0);
-  text(wrists.length + " / 100 logged", 490, 420);
-}
-color getColour(String item) {
-  if (item.equals("analogue watch") || item.equals("digital watch")) {
-    return color(0, 0, 255);
-  }
-  if (item.equals("smartwatch") || item.equals("fitness band")) {
-    return color(0, 180, 90);
-  }
-  if (item.equals("bracelet") || item.equals("beads")) {
-    return color(255, 140, 0);
-  }
-  if (item.equals("hair tie") || item.equals("wristband")) {
-    return color(150, 60, 200);
-  }
-  return color(120);
-}
+
+
+int COLS = 10;
+int CELL_W = 60;
+int CELL_H = 44;
+int GRID_X = 80;
+int GRID_Y = 80;
+int mode = 1;
