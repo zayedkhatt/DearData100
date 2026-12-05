@@ -86,10 +86,222 @@ String[] data = {
   "29/11/2026,14:16,C,0,-,TWN"
 };
 
+Wrist[] wristObjects;
+int mode = 1;
 
 int COLS = 10;
 int CELL_W = 60;
 int CELL_H = 44;
 int GRID_X = 80;
 int GRID_Y = 80;
-int mode = 1;
+
+void setup() {
+  size(700, 660);
+  wristObjects = new Wrist[data.length];
+  for (int i = 0; i < data.length; i++) {
+    String[] p = split(data[i], ',');
+    wristObjects[i] = new Wrist(i + 1, p[0], p[1], p[2], int(p[3]), p[4], p[5]);
+  }
+  arrange();
+  for (int i = 0; i < wristObjects.length; i++) {
+    wristObjects[i].snap();
+  }
+}
+
+void draw() {
+  background(240);
+
+  fill(30);
+  textSize(24);
+  textAlign(LEFT, BASELINE);
+  text("Dear Data 100: Wrists", GRID_X - 20, 40);
+  textSize(12);
+  fill(100);
+  String[] modeNames = {"", "in the order I saw them", "grouped by type", "grouped by place"};
+  text(wristObjects.length + " wrists, " + modeNames[mode], GRID_X - 20, 60);
+
+  noStroke();
+  fill(225);
+  for (int i = wristObjects.length; i < 100; i++) {
+    ellipse(GRID_X + (i % COLS) * CELL_W, GRID_Y + (i / COLS) * CELL_H, 14, 14);
+  }
+
+  for (int i = 0; i < wristObjects.length; i++) {
+    wristObjects[i].update();
+    wristObjects[i].display();
+  }
+
+  drawKey();
+
+  for (int i = 0; i < wristObjects.length; i++) {
+    if (wristObjects[i].isOver(mouseX, mouseY)) {
+      wristObjects[i].drawTooltip();
+    }
+  }
+}
+
+void keyPressed() {
+  if (key == '1' || key == '2' || key == '3') {
+    mode = key - '0';
+    arrange();
+  }
+}
+
+void arrange() {
+  Wrist[] order = new Wrist[wristObjects.length];
+  for (int i = 0; i < order.length; i++) {
+    order[i] = wristObjects[i];
+  }
+
+  for (int i = 1; i < order.length; i++) {
+    Wrist current = order[i];
+    int j = i - 1;
+    while (j >= 0 && sortKey(order[j]) > sortKey(current)) {
+      order[j + 1] = order[j];
+      j--;
+    }
+    order[j + 1] = current;
+  }
+
+  for (int i = 0; i < order.length; i++) {
+    order[i].moveTo(GRID_X + (i % COLS) * CELL_W, GRID_Y + (i / COLS) * CELL_H);
+  }
+}
+
+int sortKey(Wrist w) {
+  if (mode == 2) return categoryNumber(w.item) * 1000 + w.id;
+  if (mode == 3) return placeNumber(w.place) * 1000 + w.id;
+  return w.id;
+}
+
+String itemName(String code) {
+  if (code.equals("A")) return "Analogue watch";
+  if (code.equals("D")) return "Digital watch";
+  if (code.equals("S")) return "Smartwatch";
+  if (code.equals("F")) return "Fitness band";
+  if (code.equals("B")) return "Bracelet";
+  if (code.equals("BD")) return "Beads";
+  if (code.equals("H")) return "Hair tie";
+  if (code.equals("W")) return "Wristband";
+  if (code.equals("N")) return "Nothing";
+  if (code.equals("C")) return "Covered";
+  return code;
+}
+
+int categoryNumber(String code) {
+  if (code.equals("A") || code.equals("D")) return 0;
+  if (code.equals("S") || code.equals("F")) return 1;
+  if (code.equals("B") || code.equals("BD")) return 2;
+  if (code.equals("H") || code.equals("W")) return 3;
+  if (code.equals("N")) return 4;
+  return 5;
+}
+
+color categoryColour(int cat) {
+  if (cat == 0) return color(0, 0, 255);
+  if (cat == 1) return color(0, 180, 90);
+  if (cat == 2) return color(255, 140, 0);
+  if (cat == 3) return color(150, 60, 200);
+  return color(120);
+}
+
+String colourName(String code) {
+  if (code.equals("GLD")) return "Gold";
+  if (code.equals("SIL")) return "Silver";
+  if (code.equals("BLK")) return "Black";
+  if (code.equals("GRY")) return "Grey";
+  if (code.equals("WHT")) return "White";
+  if (code.equals("BRN")) return "Brown";
+  if (code.equals("COL")) return "Colourful";
+  if (code.equals("OTH")) return "Other colour";
+  if (code.equals("UNK")) return "Unknown colour";
+  return "-";
+}
+
+boolean hasRealColour(String code) {
+  return code.equals("GLD") || code.equals("SIL") || code.equals("BLK") ||
+         code.equals("GRY") || code.equals("WHT") || code.equals("BRN") ||
+         code.equals("COL");
+}
+
+color realColour(String code) {
+  if (code.equals("GLD")) return color(212, 175, 55);
+  if (code.equals("SIL")) return color(200, 200, 210);
+  if (code.equals("BLK")) return color(20);
+  if (code.equals("GRY")) return color(130);
+  if (code.equals("WHT")) return color(255);
+  if (code.equals("BRN")) return color(120, 75, 40);
+  if (code.equals("COL")) return color(230, 60, 150);
+  return color(40);
+}
+
+String[] PLACE_CODES = {"TWN", "CAM", "TR", "WRK", "OTH"};
+String[] PLACE_NAMES = {"Town", "Campus", "Travel", "Work", "Other"};
+
+int placeNumber(String code) {
+  for (int i = 0; i < PLACE_CODES.length; i++) {
+    if (code.equals(PLACE_CODES[i])) return i;
+  }
+  return PLACE_CODES.length - 1;
+}
+
+color strapColour(int place) {
+  if (place == 0) return color(90, 70, 55);
+  if (place == 1) return color(200, 60, 60);
+  if (place == 2) return color(60, 120, 180);
+  if (place == 3) return color(40, 140, 120);
+  return color(170, 150, 110);
+}
+
+void drawKey() {
+  int y = 520;
+  stroke(200);
+  line(GRID_X - 20, y - 20, GRID_X - 20 + COLS * CELL_W, y - 20);
+
+  textSize(12);
+  textAlign(LEFT, CENTER);
+
+  String[] cats = {"Watch", "Smart", "Jewellery", "Band", "Nothing", "Covered"};
+  int x = GRID_X - 20;
+  for (int i = 0; i < cats.length; i++) {
+    if (i == 4) {
+      noFill();
+      stroke(150);
+      ellipse(x + 7, y, 14, 14);
+    } else if (i == 5) {
+      noStroke();
+      fill(160);
+      rect(x, y - 5, 16, 10, 3);
+    } else if (i == 1) {
+      stroke(40);
+      fill(categoryColour(i));
+      rect(x, y - 7, 14, 14, 3);
+    } else {
+      stroke(40);
+      fill(categoryColour(i));
+      ellipse(x + 7, y, 14, 14);
+    }
+    fill(40);
+    text(cats[i], x + 20, y);
+    x += 95;
+  }
+
+  y += 34;
+  x = GRID_X - 20;
+  fill(40);
+  text("Strap:", x, y);
+  x += 45;
+  for (int i = 0; i < PLACE_NAMES.length; i++) {
+    noStroke();
+    fill(strapColour(i));
+    rect(x, y - 10, 7, 20, 2);
+    fill(40);
+    text(PLACE_NAMES[i], x + 12, y);
+    x += 85;
+  }
+
+  fill(90);
+  y += 30;
+  text("Outer ring = real colour of the item. Hand = hour I saw it. Pin filled = afternoon/evening.", GRID_X - 20, y);
+  text("Dots beside it = more than one worn. Press 1, 2, 3 to rearrange. Hover for details.", GRID_X - 20, y + 18);
+}
