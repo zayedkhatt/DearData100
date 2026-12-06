@@ -305,3 +305,130 @@ void drawKey() {
   text("Outer ring = real colour of the item. Hand = hour I saw it. Pin filled = afternoon/evening.", GRID_X - 20, y);
   text("Dots beside it = more than one worn. Press 1, 2, 3 to rearrange. Hover for details.", GRID_X - 20, y + 18);
 }
+
+class Wrist {
+  int id;
+  String date, time, item, colour, place;
+  int count, hour;
+  float x, y;
+  float tx, ty;
+
+  Wrist(int id, String date, String time, String item, int count, String colour, String place) {
+    this.id = id;
+    this.date = date;
+    this.time = time;
+    this.item = item;
+    this.count = count;
+    this.colour = colour;
+    this.place = place;
+    this.hour = int(split(time, ':')[0]);
+  }
+
+  void moveTo(float nx, float ny) {
+    tx = nx;
+    ty = ny;
+  }
+
+  void snap() {
+    x = tx;
+    y = ty;
+  }
+
+  void update() {
+    x = lerp(x, tx, 0.12);
+    y = lerp(y, ty, 0.12);
+  }
+
+  boolean isOver(float mx, float my) {
+    return dist(mx, my, x, y) < 13;
+  }
+
+  void display() {
+    int cat = categoryNumber(item);
+
+    if (cat == 4) {
+      noFill();
+      stroke(150);
+      strokeWeight(1.5);
+      ellipse(x, y, 20, 20);
+      strokeWeight(1);
+      return;
+    }
+
+    if (cat == 5) {
+      noStroke();
+      fill(160);
+      rect(x - 14, y - 8, 28, 16, 4);
+      return;
+    }
+
+    noStroke();
+    fill(strapColour(placeNumber(place)));
+    rect(x - 4, y - 16, 8, 32, 3);
+
+    if (hasRealColour(colour)) {
+      stroke(realColour(colour));
+      strokeWeight(3);
+    } else {
+      stroke(40);
+      strokeWeight(1);
+    }
+
+    fill(categoryColour(cat));
+    if (cat == 1) {
+      rect(x - 9, y - 10, 18, 20, 4);
+    } else {
+      ellipse(x, y, 20, 20);
+    }
+
+    float a = map(hour % 12, 0, 12, 0, TWO_PI) - HALF_PI;
+    stroke(255);
+    strokeWeight(1.5);
+    line(x, y, x + cos(a) * 7, y + sin(a) * 7);
+
+    strokeWeight(1);
+    if (hour >= 12) fill(255);
+    else noFill();
+    ellipse(x, y, 4, 4);
+
+    if (count > 1) {
+      noStroke();
+      fill(40);
+      for (int i = 0; i < count; i++) {
+        ellipse(x + 13, y - 8 + i * 6, 4, 4);
+      }
+    }
+  }
+
+  void drawTooltip() {
+    String what = "#" + id + " " + itemName(item);
+    if (count > 1) what = what + " x" + count;
+    String[] lines = {
+      what,
+      "Colour: " + colourName(colour),
+      date + " at " + time,
+      "Place: " + PLACE_NAMES[placeNumber(place)]
+    };
+
+    textSize(12);
+    float w = 0;
+    for (int i = 0; i < lines.length; i++) {
+      w = max(w, textWidth(lines[i]));
+    }
+    w += 16;
+    float h = lines.length * 16 + 8;
+
+    float bx = min(mouseX + 12, width - w - 5);
+    float by = min(mouseY + 12, height - h - 5);
+
+    fill(255);
+    stroke(40);
+    strokeWeight(1);
+    rect(bx, by, w, h, 4);
+    fill(20);
+    textAlign(LEFT, TOP);
+    for (int i = 0; i < lines.length; i++) {
+      text(lines[i], bx + 8, by + 5 + i * 16);
+    }
+  }
+}
