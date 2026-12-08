@@ -100,10 +100,8 @@ String[] data = {
   "07/12/2026,10:18,C,0,-,CAM",
   "07/12/2026,10:18,C,0,-,CAM"
 };
-
 Wrist[] wristObjects;
 int mode = 1;
-
 int COLS = 10;
 int CELL_W = 60;
 int CELL_H = 44;
@@ -125,7 +123,6 @@ void setup() {
 
 void draw() {
   background(240);
-
   fill(30);
   textSize(24);
   textAlign(LEFT, BASELINE);
@@ -134,7 +131,6 @@ void draw() {
   fill(100);
   String[] modeNames = {"", "in the order I saw them", "grouped by type", "grouped by place"};
   text(wristObjects.length + " wrists, " + modeNames[mode], GRID_X - 20, 60);
-
   noStroke();
   fill(225);
   for (int i = wristObjects.length; i < 100; i++) {
@@ -145,9 +141,7 @@ void draw() {
     wristObjects[i].update();
     wristObjects[i].display();
   }
-
   drawKey();
-
   for (int i = 0; i < wristObjects.length; i++) {
     if (wristObjects[i].isOver(mouseX, mouseY)) {
       wristObjects[i].drawTooltip();
@@ -188,7 +182,6 @@ int sortKey(Wrist w) {
   if (mode == 3) return placeNumber(w.place) * 1000 + w.id;
   return w.id;
 }
-
 String itemName(String code) {
   if (code.equals("A")) return "Analogue watch";
   if (code.equals("D")) return "Digital watch";
@@ -202,7 +195,6 @@ String itemName(String code) {
   if (code.equals("C")) return "Covered";
   return code;
 }
-
 int categoryNumber(String code) {
   if (code.equals("A") || code.equals("D")) return 0;
   if (code.equals("S") || code.equals("F")) return 1;
@@ -219,7 +211,6 @@ color categoryColour(int cat) {
   if (cat == 3) return color(150, 60, 200);
   return color(120);
 }
-
 String colourName(String code) {
   if (code.equals("GLD")) return "Gold";
   if (code.equals("SIL")) return "Silver";
@@ -414,7 +405,6 @@ class Wrist {
       }
     }
   }
-
   void drawTooltip() {
     String what = "#" + id + " " + itemName(item);
     if (count > 1) what = what + " x" + count;
@@ -424,7 +414,6 @@ class Wrist {
       date + " at " + time,
       "Place: " + PLACE_NAMES[placeNumber(place)]
     };
-
     textSize(12);
     float w = 0;
     for (int i = 0; i < lines.length; i++) {
